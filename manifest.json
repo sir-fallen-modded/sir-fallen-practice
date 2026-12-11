@@ -1,0 +1,58 @@
+{
+  "id": "practice",
+  "name": "Practice",
+  "version": "1.0.0",
+  "description": "Adds practice tools: practice mode (` key: place checkpoints anywhere, scroll wheel to change max speed) and teleport mode (Alt key: use the arrow keys to teleport to checkpoints).",
+  "help": {
+    "about": ["Practice mode lets you place a checkpoint anywhere and respawn at it with the max horizontal speed and max fall speed you had. Teleport mode moves you between the level's own checkpoints.", "Two readouts at the top right show your max horizontal speed (blue) and max fall speed (orange).", "Neither mode works while the TAS is on or in a public level. A run with either one on is left off level leaderboards."],
+    "keys": [
+      {
+        "title": "Practice mode",
+        "rows": [
+          ["` (backtick)", "Turn practice mode on or off"],
+          ["C", "Place a checkpoint where you are"],
+          ["M", "Remove the checkpoint"],
+          ["Ctrl", "Respawn at the checkpoint straight away"],
+          ["Scroll wheel", "Raise or lower the max horizontal speed or max fall speed by 0.5"],
+          ["V", "Switch the scroll wheel between max horizontal speed and max fall speed"]
+        ]
+      },
+      {
+        "title": "Teleport mode",
+        "rows": [
+          ["Alt", "Turn teleport mode on or off"],
+          ["Left and Right", "Go to the previous or next checkpoint"]
+        ]
+      },
+      {
+        "title": "HUD",
+        "rows": [
+          ["H", "Toggles the modded HUD"]
+        ]
+      }
+    ]
+  },
+  "order": 2,
+  "authors": ["Frogorian"],
+  "requires": {
+    "core": ">=1.0.0"
+  },
+  "conflicts": [],
+  "game_builds": ["25522898"],
+  "autoloads": [
+    {
+      "name": "PracticeMode",
+      "path": "res://singletons/practice_mode.gd"
+    },
+    {
+      "name": "SFSpeedHud",
+      "path": "res://sfmods/practice/speed_hud.gd"
+    }
+  ],
+  "flags": {
+    "tas_keys": true,
+    "practice_keys": true,
+    "hud_toggle": true
+  },
+  "marks_runs_assisted": true
+}

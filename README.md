@@ -43,7 +43,10 @@ HUD:
 |---|---|
 | H | Toggles the modded HUD |
 
-Practice uses the ` key, so it can't run with another mod that also claims it.
+Practice uses the ` key (the claim `dev_console_key`), so it can't run with
+another mod that also claims it. It also takes the C key from the game's
+countdown action while the mod is on. Its keys do nothing while the level
+editor is open.
 
 ## Leaderboards
 
@@ -68,14 +71,15 @@ To try a change in the game, add this folder in the manager with **Add mod
 folder**. Modded play has its own save (see "Testing in the game safely" in
 [sf-sdk/CONTRIBUTING.md](../../sf-sdk/CONTRIBUTING.md)).
 
-Some files come from Frogorian's level editor fork (`sfmod sync practice`,
-`sync.json`). Change them there, or tell Frogorian, or `sync` will overwrite your
-change.
+This repo is the source of the mod: change the files here. (In the friends
+test some were copied from Frogorian's level editor fork with `sfmod sync`; that
+`sync.json` is gone, it is in the git history.)
 
 ## Status
 
-Moving to the SF API (sf_api 2) for the public version. Until then it runs on
-Core's bridge for old mods. Version stays `1.0.0` until the public release.
+On the SF API (manifest 2, sf_api 2): a mode and a respawn handler. Not yet
+tested in the game: see [TEST_PLAN_practice.md](TEST_PLAN_practice.md).
+Version stays `1.0.0` until the public release.
 
 ## Contributing and rules
 

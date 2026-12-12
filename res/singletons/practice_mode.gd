@@ -46,18 +46,45 @@ func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
     process_priority = 100  # run after player physics
     _create_overlay()
+    # Public version: Practice tells Sir Fallen Core what it does, through the
+    # SF API: a mode (runs with it on are assisted, it owns the keyboard) and
+    # the respawn handler that puts you on your practice checkpoint.
+    SFCore.register_mode("practice", self)
+    SFCore.register_respawn_handler("practice", self)
+
+
+# --- SF API (SPEC 3.5, 3.6) ---------------------------------------------------
+
+# Practice mode is on, and no full-screen mod screen (the level editor) has
+# the keyboard. Teleport mode (Stats.dev_mode) counts as assisted in Core itself.
+# No stop_mode(): practice mode is kept while the level editor is open (it
+# stands down there instead), as before.
+func mode_active() -> bool:
+    return enabled and not _exclusive_open()
+
+
+# Core asks this on every respawn (first true wins).
+func place_on_respawn(_level: Node, player: Node, camera) -> bool:
+    if not mode_active():
+        return false
+    return apply_to_respawn(player, camera)
+
+
+func _exclusive_open() -> bool:
+    return SFCore.exclusive_owner() != ""
 
 
 func _physics_process(_delta: float) -> void:
     _update_hotkeys()
     _apply_overlay_visibility()
     _update_overlay()
-    if has_checkpoint and not is_instance_valid(_checkpoint_marker):
+    if has_checkpoint and not is_instance_valid(_checkpoint_marker) and not _exclusive_open():
         _refresh_checkpoint_marker()
 
 
 func _input(event: InputEvent) -> void:
-    if not enabled:
+    # (mode_active: the scroll wheel is the level editor's zoom while it is open)
+    if not mode_active():
         return
     if event is InputEventMouseButton and event.pressed:
         if event.button_index == MOUSE_BUTTON_WHEEL_UP:
@@ -67,7 +94,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _update_hotkeys() -> void:
-    var tas_now := TASManager.enabled
+    # Public version: an input provider (the TAS) drives the player.
+    var tas_now := SFCore.input_active()
     if tas_now and not _prev_tas_enabled:
         if enabled:
             _clear_checkpoint()
@@ -75,6 +103,12 @@ func _update_hotkeys() -> void:
         Stats.dev_mode = false
     _prev_tas_enabled = tas_now
     if tas_now:
+        return
+    # Public version: no practice keys while the level editor (an exclusive
+    # mod screen) is open: the backtick key is its quick Play there.
+    if _exclusive_open():
+        _prev_tilde = Input.is_physical_key_pressed(KEY_QUOTELEFT)
+        _prev_alt = Input.is_physical_key_pressed(KEY_ALT)
         return
     # CUSTOM BUILD: no practice or dev mode in a public level (it has a
     # shared leaderboard); your own levels are fine.
@@ -274,7 +308,7 @@ func _current_scroll_value() -> float:
     return float(p.get(prop))
 
 
-# Called from level.gd _on_player_respawn() when practice mode is active
+# Called by place_on_respawn (Core asks it from level_base _on_player_respawn).
 func apply_to_respawn(player: Node, camera: Camera2D) -> bool:
     if not enabled or not has_checkpoint:
         return false
@@ -353,8 +387,7 @@ func _create_overlay() -> void:
     add_child(canvas)
 
 
-# CUSTOM BUILD: follow TASManager's modded-HUD toggle (H). The flag lives there
-# because that node owns the hotkey and runs while the tree is paused.
+# CUSTOM BUILD: follow the modded-HUD toggle (H, SFCore.hud_hidden).
 func _apply_overlay_visibility() -> void:
     var show_hud := not SFCore.hud_hidden
     if _dev_overlay != null:
@@ -364,7 +397,7 @@ func _apply_overlay_visibility() -> void:
 
 
 func _update_overlay() -> void:
-    if TASManager.enabled:
+    if SFCore.input_active() or _exclusive_open():
         if _dev_overlay != null: _dev_overlay.text = ""
         if _overlay != null: _overlay.text = ""
         return

@@ -387,9 +387,10 @@ func _create_overlay() -> void:
     add_child(canvas)
 
 
-# CUSTOM BUILD: follow the modded-HUD toggle (H, SFCore.hud_hidden).
+# CUSTOM BUILD: follow the modded-HUD toggle (H, SFCore.hud_hidden); hidden
+# too while the pause menu is open (SFCore.pause_menu_open).
 func _apply_overlay_visibility() -> void:
-    var show_hud := not SFCore.hud_hidden
+    var show_hud := not SFCore.hud_hidden and not SFCore.pause_menu_open
     if _dev_overlay != null:
         _dev_overlay.visible = show_hud
     if _overlay != null:

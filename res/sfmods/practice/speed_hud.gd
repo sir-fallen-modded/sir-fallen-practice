@@ -6,7 +6,8 @@ extends CanvasLayer
 ## Moved out of the TAS manager (they were part of it in the level editor build)
 ## so Practice works without TAS. Same places and colours: 75 and 100 px from
 ## the top. H (handled by Core, SFCore.hud_hidden) hides them with the rest of
-## the modded HUD.
+## the modded HUD; they also hide while the pause menu is open, where they
+## would sit on its Gold counter (SFCore.pause_menu_open).
 
 var _speed: Label
 var _fall: Label
@@ -40,7 +41,7 @@ func _label(node_name: String, colour: Color, top: float) -> Label:
 
 
 func _physics_process(_delta: float) -> void:
-	var show_hud := not SFCore.hud_hidden
+	var show_hud := not SFCore.hud_hidden and not SFCore.pause_menu_open
 	_speed.visible = show_hud
 	_fall.visible = show_hud
 	var p = _player()

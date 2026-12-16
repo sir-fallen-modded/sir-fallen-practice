@@ -77,9 +77,8 @@ test some were copied from Frogorian's level editor fork with `sfmod sync`; that
 
 ## Status
 
-On the SF API (manifest 2, sf_api 2): a mode and a respawn handler. Not yet
-tested in the game: see [TEST_PLAN_practice.md](TEST_PLAN_practice.md).
-Version stays `1.0.0` until the public release.
+On the SF API (manifest 2, sf_api 2): a mode and a respawn handler. Tested in the
+game. Version stays `1.0.0` until the public release.
 
 ## Contributing and rules
 

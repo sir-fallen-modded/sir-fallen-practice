@@ -84,7 +84,7 @@ Version stays `1.0.0` until the public release.
 ## Contributing and rules
 
 [CONTRIBUTING.md](CONTRIBUTING.md). Every listed mod follows the
-[mod rules](../../sf-mods-index/MOD_RULES.md).
+[mod rules](../../sf-mod-manager/index/MOD_RULES.md).
 
 ## Licence
 

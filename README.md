@@ -4,7 +4,6 @@ Practice tools for Sir Fallen: practice mode, teleport mode and two speed
 readouts.
 
 A mod for the [Sir Fallen Mod Manager](https://github.com/sir-fallen-modded/sf-mod-manager/blob/main/README.md).
-Repo: https://github.com/sir-fallen-modded/sir-fallen-practice
 
 ## What it does
 
@@ -74,11 +73,6 @@ folder**. Modded play has its own save (see "Testing in the game safely" in
 This repo is the source of the mod: change the files here. (In the friends
 test some were copied from Frogorian's level editor fork with `sfmod sync`; that
 `sync.json` is gone, it is in the git history.)
-
-## Status
-
-On the SF API (manifest 2, sf_api 2): a mode and a respawn handler. Tested in the
-game. Version stays `1.0.0` until the public release.
 
 ## Contributing and rules
 

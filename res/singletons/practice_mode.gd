@@ -32,7 +32,7 @@ var _prev_c := false
 var _prev_m := false
 var _prev_v := false
 var _prev_ctrl := false
-var _prev_alt := false
+var _prev_n := false
 var _prev_left := false
 var _prev_right := false
 var _prev_tas_enabled := false
@@ -108,7 +108,7 @@ func _update_hotkeys() -> void:
     # mod screen) is open: the backtick key is its quick Play there.
     if _exclusive_open():
         _prev_tilde = Input.is_physical_key_pressed(KEY_QUOTELEFT)
-        _prev_alt = Input.is_physical_key_pressed(KEY_ALT)
+        _prev_n = Input.is_physical_key_pressed(KEY_N)
         return
     # CUSTOM BUILD: no practice or dev mode in a public level (it has a
     # shared leaderboard); your own levels are fine.
@@ -121,10 +121,10 @@ func _update_hotkeys() -> void:
         return
 
 
-    var alt_now := Input.is_physical_key_pressed(KEY_ALT)
-    if alt_now and not _prev_alt:
+    var n_now := Input.is_physical_key_pressed(KEY_N)
+    if n_now and not _prev_n:
         Stats.dev_mode = not Stats.dev_mode
-    _prev_alt = alt_now
+    _prev_n = n_now
 
     var tilde_now := Input.is_physical_key_pressed(KEY_QUOTELEFT)
     if tilde_now and not _prev_tilde:

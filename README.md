@@ -33,7 +33,7 @@ Teleport mode:
 
 | Key | What it does |
 |---|---|
-| Alt | Turn teleport mode on or off |
+| N | Turn teleport mode on or off |
 | Left and Right | Go to the previous or next checkpoint |
 
 HUD:

@@ -46,24 +46,24 @@ func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
     process_priority = 100  # run after player physics
     _create_overlay()
-    # Public version: Practice tells Sir Fallen Core what it does, through the
+    # Public version: Practice tells Sir Fallen Mod API what it does, through the
     # SF API: a mode (runs with it on are assisted, it owns the keyboard) and
     # the respawn handler that puts you on your practice checkpoint.
-    SFCore.register_mode("practice", self)
-    SFCore.register_respawn_handler("practice", self)
+    ModAPI.register_mode("practice", self)
+    ModAPI.register_respawn_handler("practice", self)
 
 
 # --- SF API (SPEC 3.5, 3.6) ---------------------------------------------------
 
 # Practice mode is on, and no full-screen mod screen (the level editor) has
-# the keyboard. Teleport mode (Stats.dev_mode) counts as assisted in Core itself.
+# the keyboard. Teleport mode (Stats.dev_mode) counts as assisted in Mod API itself.
 # No stop_mode(): practice mode is kept while the level editor is open (it
 # stands down there instead), as before.
 func mode_active() -> bool:
     return enabled and not _exclusive_open()
 
 
-# Core asks this on every respawn (first true wins).
+# Mod API asks this on every respawn (first true wins).
 func place_on_respawn(_level: Node, player: Node, camera) -> bool:
     if not mode_active():
         return false
@@ -71,7 +71,7 @@ func place_on_respawn(_level: Node, player: Node, camera) -> bool:
 
 
 func _exclusive_open() -> bool:
-    return SFCore.exclusive_owner() != ""
+    return ModAPI.exclusive_owner() != ""
 
 
 func _physics_process(_delta: float) -> void:
@@ -95,7 +95,7 @@ func _input(event: InputEvent) -> void:
 
 func _update_hotkeys() -> void:
     # Public version: an input provider (the TAS) drives the player.
-    var tas_now := SFCore.input_active()
+    var tas_now := ModAPI.input_active()
     if tas_now and not _prev_tas_enabled:
         if enabled:
             _clear_checkpoint()
@@ -308,7 +308,7 @@ func _current_scroll_value() -> float:
     return float(p.get(prop))
 
 
-# Called by place_on_respawn (Core asks it from level_base _on_player_respawn).
+# Called by place_on_respawn (Mod API asks it from level_base _on_player_respawn).
 func apply_to_respawn(player: Node, camera: Camera2D) -> bool:
     if not enabled or not has_checkpoint:
         return false
@@ -387,10 +387,10 @@ func _create_overlay() -> void:
     add_child(canvas)
 
 
-# CUSTOM BUILD: follow the modded-HUD toggle (H, SFCore.hud_hidden); hidden
-# too while the pause menu is open (SFCore.pause_menu_open).
+# CUSTOM BUILD: follow the modded-HUD toggle (H, ModAPI.hud_hidden); hidden
+# too while the pause menu is open (ModAPI.pause_menu_open).
 func _apply_overlay_visibility() -> void:
-    var show_hud := not SFCore.hud_hidden and not SFCore.pause_menu_open
+    var show_hud := not ModAPI.hud_hidden and not ModAPI.pause_menu_open
     if _dev_overlay != null:
         _dev_overlay.visible = show_hud
     if _overlay != null:
@@ -398,7 +398,7 @@ func _apply_overlay_visibility() -> void:
 
 
 func _update_overlay() -> void:
-    if SFCore.input_active() or _exclusive_open():
+    if ModAPI.input_active() or _exclusive_open():
         if _dev_overlay != null: _dev_overlay.text = ""
         if _overlay != null: _overlay.text = ""
         return

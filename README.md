@@ -55,7 +55,7 @@ A run with practice or teleport mode on is left off leaderboards.
 ## Requirements
 
 - Sir Fallen on Steam, run through the Sir Fallen Mod Manager.
-- Sir Fallen Core 1.0.0 or newer (built into the manager).
+- Sir Fallen Mod API 1.0.0 or newer (built into the manager).
 - Works with TAS, Uncapped FPS and the Level Editor.
 
 ## Build and test

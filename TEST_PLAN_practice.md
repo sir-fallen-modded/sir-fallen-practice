@@ -4,16 +4,16 @@
 
 Nothing here has run in the game. The agent never starts the game or Godot.
 
-What changed: Practice registers with Core itself: a mode (SPEC 3.5) and a
-respawn handler (3.6, `place_on_respawn`), instead of Core reading the
+What changed: Practice registers with Mod API itself: a mode (SPEC 3.5) and a
+respawn handler (3.6, `place_on_respawn`), instead of Mod API reading the
 `PracticeMode` stub. It claims `dev_console_key` (the ` key) and reserves
 `countdown` / `controller_countdown` (the C key) in its manifest instead of the
 `practice_keys` / `tas_keys` flags. It no longer reserves `ghost_online` (the
-TAS does). The TAS is spotted with `SFCore.input_active()`. While the level
-editor is open (`SFCore.exclusive_owner()`), Practice ignores its keys and
+TAS does). The TAS is spotted with `ModAPI.input_active()`. While the level
+editor is open (`ModAPI.exclusive_owner()`), Practice ignores its keys and
 the scroll wheel, and is not counted as on.
 
-Use the next-edition manager with the new Core.
+Use the next-edition manager with the new Mod API.
 
 ### P1. It loads and registers (UNTESTED)
 - [ ] Turn on Practice only. Play. The game reaches a level.

@@ -1,4 +1,4 @@
-# Practice
+# Sir Fallen Practice Mod
 
 Practice tools for Sir Fallen: practice mode, teleport mode and two speed
 readouts.
